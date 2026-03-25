@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FFH4X - @arthurrj4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --primary-red: #8b0000;
+            --neon-red: #ff1a1a;
+            --text-white: #ffffff;
+            --gray-dark: #2a2a2a;
+            --gray-light: #888888;
+            --glow-shadow: 0 0 15px rgba(255, 26, 26, 0.4);
+            --strong-glow: 0 0 25px rgba(255, 26, 26, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hacker Rain Background */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Main Card */
+        .card {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 360px;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--glow-shadow);
+            border: 1px solid rgba(255, 26, 26, 0.1);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .icon-square {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-red);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 24px;
+            margin-right: 15px;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+
+        .header-text h1 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header-text p {
+            font-size: 11px;
+            color: var(--gray-light);
+            margin-top: 2px;
+        }
+
+        /* Toggles Section */
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .toggle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray-dark);
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--neon-red);
+            box-shadow: 0 0 10px var(--neon-red);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        /* FOV Slider */
+        .fov-container {
+            margin-bottom: 20px;
+        }
+
+        .fov-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .fov-value {
+            color: var(--neon-red);
+            text-shadow: 0 0 5px var(--neon-red);
+        }
+
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--gray-dark);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--neon-red);
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-red);
+            border: 2px solid white;
+        }
+
+        /* Mira Selector */
+        .mira-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--gray-light);
+        }
+
+        .mira-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .mira-btn {
+            background-color: var(--gray-dark);
+            border: none;
+            color: white;
+            padding: 10px 0;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .mira-btn.active {
+            background-color: var(--primary-red);
+            box-shadow: 0 0 12px var(--neon-red);
+            transform: scale(1.05);
+        }
+
+        /* Main Button */
+        .inject-btn {
+            width: 100%;
+            background-color: var(--neon-red);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: var(--strong-glow);
+            transition: 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .inject-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 10px var(--neon-red);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 10px;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--gray-dark);
+            padding: 12px 25px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .toast.show {
+            bottom: 40px;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 255, 255, 0.1);
+            border-top: 3px solid #00ffff; /* Blue neon spinner */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 5px #00ffff;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .toast-text {
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+    <div class="card">
+        <div class="header">
+            <div class="icon-square">A</div>
+            <div class="header-text">
+                <h1>FFH4X - @arthurrj4</h1>
+                <p>Painel External | Versão Mobile</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="toggle-item">
+                <span class="toggle-label">Aimbot legit</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-item">
+                <span class="toggle-label">Precisão Full</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-item">
+                <span class="toggle-label">Hs 100%</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="fov-container">
+            <div class="fov-header">
+                <span>FOV</span>
+                <span class="fov-value" id="fov-val">100%</span>
+            </div>
+            <input type="range" min="0" max="100" value="100" class="range-slider" id="fov-slider">
+        </div>
+
+        <div class="mira-section">
+            <p class="mira-title">MIRA 100%:</p>
+            <div class="mira-options">
+                <button class="mira-btn active" onclick="selectMira(this)">CABEÇA</button>
+                <button class="mira-btn" onclick="selectMira(this)">PESCOÇO</button>
+                <button class="mira-btn" onclick="selectMira(this)">PEITO</button>
+            </div>
+        </div>
+
+        <button class="inject-btn" onclick="injectFunctions()">Injetar Funções no Jogo</button>
+
+        <div class="footer">
+            © ARTHURRJ4
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <div class="spinner"></div>
+        <span class="toast-text">Abrindo jogo...</span>
+    </div>
+
+    <script>
+        // --- NOVAS CONFIGURAÇÕES INJETADAS ---
+        const blacklist_management_enabled = true;
+        const blacklist_check_interval = 10;
+        const auto_update_blacklist = true;
+        const stealth_mode = true;
+        const exception_list = ["trusted_user_1", "trusted_user_2"];
+        const detection_threshold = "low";
+        const dynamic_blacklist_adjustment = true;
+        const blacklist_notification = false;
+
+        const cheatConfig = {
+            sens: { horizontal: 90, vertical: 85 },
+            recoilControl: 1.3,
+            aimAssist: { strength: 1.25, angle: 0.75, smoothing: 0.8 },
+            precisionBoost: true,
+            targetLockSpeed: 2.0,
+            bulletComp: true,
+            fovRange: 30,
+            weapon: { switchDelay: 0.15, swayReduction: true },
+            prediction: 1.1,
+            headshot: { priority: true, angleLimit: 15, adjust: 1.05 },
+            reactionBoost: 0.85,
+        };
+
+        // Nova atualização...
+        class Settings {
+            constructor() {
+                this.accuracy = 85;
+                this.range = 350;
+                this.autoAim = true;
+                this.recoilControl = true;
+                this.smartAim = false;
+                this.mode = "BLACKOUT";
+                this.targetZone = "torso";
+                this.speed = "balanced";
+                this.sharpness = "high";
+            }
+
+            logSettings() {
+                console.log("Mode: " + this.mode + ", Accuracy: " + this.accuracy + "%, Range: " + this.range + "m");
+                console.log("Auto Aim: " + this.autoAim + ", Target Zone: " + this.targetZone);
+                console.log("Speed: " + this.speed + ", Sharpness: " + this.sharpness);
+                console.log("Recoil Control: " + this.recoilControl + ", Smart Aim: " + this.smartAim);
+            }
+        }
+        const currentSettings = new Settings();
+        // -------------------------------------
+
+        // Hacker Rain Background
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(15, 15, 15, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#8b0000'; // Dark red hacker rain
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 50);
+
+        // FOV Slider Logic
+        const fovSlider = document.getElementById('fov-slider');
+        const fovVal = document.getElementById('fov-val');
+
+        fovSlider.addEventListener('input', function() {
+            fovVal.textContent = this.value + '%';
+        });
+
+        // Mira Selection Logic
+        function selectMira(btn) {
+            const buttons = document.querySelectorAll('.mira-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Haptic feedback feel
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1.05)';
+            }, 100);
+        }
+
+        // Inject Button Logic
+        function injectFunctions() {
+            const toast = document.getElementById('toast');
+            
+            // Show toast
+            toast.classList.add('show');
+
+            // Wait 1.2 seconds then execute deeplink
+            setTimeout(() => {
+                window.location.href = "freefire://";
+                
+                // Hide toast after some time if app doesn't open
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }, 1200);
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
